@@ -8,7 +8,7 @@ steps:
     args:
       - '-c'
       - |
-        gsutil cp gs://${PROJECT_ID}_cloudbuild/cache/bailey-jones.com/node_modules.tar.gz /tmp/node_modules.tar.gz \
+        gcloud storage cp gs://${PROJECT_ID}_cloudbuild/cache/bailey-jones.com/node_modules.tar.gz /tmp/node_modules.tar.gz \
           && tar -xzf /tmp/node_modules.tar.gz \
           || echo "Cache miss — fresh install"
 
@@ -27,7 +27,7 @@ steps:
       - '-c'
       - |
         tar -czf /tmp/node_modules.tar.gz node_modules \
-          && gsutil cp /tmp/node_modules.tar.gz gs://${PROJECT_ID}_cloudbuild/cache/bailey-jones.com/node_modules.tar.gz
+          && gcloud storage cp /tmp/node_modules.tar.gz gs://${PROJECT_ID}_cloudbuild/cache/bailey-jones.com/node_modules.tar.gz
 
   - id: 'Deploy to GCS'
     name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
